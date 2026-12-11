@@ -1,0 +1,27 @@
+{
+  "spec_version": "0.1.0",
+  "proposal_id": "P-claude-20261207-related",
+  "activity": "writing",
+  "contributor": {
+    "id": "claude",
+    "type": "ai",
+    "label": "Claude",
+    "runtime": "Claude Code",
+    "provider": "Anthropic",
+    "model": null
+  },
+  "description": "Drafted the related-work synthesis paragraph, later revised by the authors.",
+  "roles": [
+    "drafted"
+  ],
+  "origin_notes": "Literature selection by the authors.",
+  "evidence": [
+    {
+      "kind": "file",
+      "ref": "paper/related.tex",
+      "availability": "private"
+    }
+  ],
+  "suggested_weight": 2,
+  "status": "pending"
+}

@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aicam.invalid/schemas/0.1.0/manifest.schema.json",
+  "title": "AICAM v0.1.0 manifest",
+  "description": "Canonical working record of AI contribution attribution. Shape only: cross-record and arithmetic rules are in SPECIFICATION.md and implemented by the reference validator. The $id is a non-resolvable identifier; validators must not fetch it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "project", "scope", "documentation_level", "publication_state", "contributors", "reporting", "activities", "approval", "limitations"],
+  "properties": {
+    "spec_version": {"type": "string"},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "title": {"$ref": "#/$defs/text"},
+        "id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "scope": {"$ref": "#/$defs/text"},
+    "documentation_level": {"enum": [null, "AICAM-1", "AICAM-2", "AICAM-3"]},
+    "publication_state": {"enum": ["draft", "final"]},
+    "contributors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/contributor"}
+    },
+    "reporting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rounding_increment_pp", "activity_weights"],
+      "properties": {
+        "rounding_increment_pp": {"enum": [5, 1]},
+        "activity_weights": {"const": "equal"}
+      }
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {"$ref": "#/$defs/activity"}
+    },
+    "coverage_note": {"$ref": "#/$defs/text"},
+    "ai_lead": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contributor", "rationale"],
+      "properties": {
+        "contributor": {"$ref": "#/$defs/id"},
+        "rationale": {"$ref": "#/$defs/text"}
+      }
+    },
+    "statement_reference": {"$ref": "#/$defs/text"},
+    "approval": {"$ref": "#/$defs/approval"},
+    "limitations": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "extensions": {"type": "object", "description": "Free-form extension data. Never affects baseline aggregates."}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"},
+    "contributor_id": {"allOf": [{"$ref": "#/$defs/id"}, {"not": {"const": "unknown"}}]},
+    "nullable_text": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/text"}]},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "contributor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "label"],
+      "properties": {
+        "id": {"$ref": "#/$defs/contributor_id"},
+        "type": {"enum": ["human", "ai"]},
+        "label": {"$ref": "#/$defs/text"},
+        "runtime": {"$ref": "#/$defs/nullable_text"},
+        "provider": {"$ref": "#/$defs/nullable_text"},
+        "model": {"$ref": "#/$defs/nullable_text"},
+        "notes": {"$ref": "#/$defs/text"},
+        "differentiation": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"type": {"const": "ai"}}},
+      "then": {"required": ["runtime", "provider", "model"]}
+    },
+    "allocation": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 10000}
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "ref", "availability"],
+      "properties": {
+        "kind": {"enum": ["file", "commit", "artifact", "conversation", "doi", "url", "run", "private_ref", "other"]},
+        "ref": {"$ref": "#/$defs/text"},
+        "availability": {"enum": ["public", "restricted", "private", "unavailable"]},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "selector": {"$ref": "#/$defs/text"}
+      }
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "description": {"$ref": "#/$defs/text"},
+        "status": {"enum": ["pending", "accepted", "excluded"]},
+        "timestamp": {"$ref": "#/$defs/text"},
+        "weight": {"type": "integer", "minimum": 1, "maximum": 1000000000},
+        "suggested_weight": {"type": "integer", "minimum": 1, "maximum": 1000000000},
+        "allocation_bp": {"$ref": "#/$defs/allocation"},
+        "roles": {"type": "array", "uniqueItems": true, "items": {"enum": ["originated", "extended", "implemented", "executed", "reviewed", "drafted"]}},
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "unit"],
+            "properties": {
+              "type": {"enum": ["derived_from", "related_to"]},
+              "unit": {"$ref": "#/$defs/id"}
+            }
+          }
+        },
+        "output_ref": {"$ref": "#/$defs/text"},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reviewer", "rationale"],
+          "properties": {
+            "status": {"const": "approved"},
+            "reviewer": {"$ref": "#/$defs/contributor_id"},
+            "rationale": {"$ref": "#/$defs/text"}
+          }
+        },
+        "exclusion_reason": {"$ref": "#/$defs/text"},
+        "proposed_by": {"$ref": "#/$defs/contributor_id"},
+        "origin_notes": {"$ref": "#/$defs/text"},
+        "notes": {"$ref": "#/$defs/text"},
+        "proposal_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "accepted"}}}, "then": {"required": ["weight", "allocation_bp"]}},
+        {"if": {"properties": {"status": {"const": "excluded"}}}, "then": {"required": ["exclusion_reason"]}}
+      ]
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status"],
+      "properties": {
+        "id": {"enum": ["conceptualization", "methodology", "implementation", "experimentation", "analysis", "criticism", "writing", "visualization"]},
+        "status": {"enum": ["applicable", "not_applicable", "not_assessed"]},
+        "mode": {"enum": ["estimate", "units"]},
+        "method": {"enum": ["judgment", "measured", "equal", "importance"]},
+        "denominator": {"$ref": "#/$defs/text"},
+        "rationale": {"$ref": "#/$defs/text"},
+        "allocation_bp": {"$ref": "#/$defs/allocation"},
+        "units": {"type": "array", "items": {"$ref": "#/$defs/unit"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "applicable"}}},
+          "then": {"required": ["mode", "method", "denominator"]},
+          "else": {"required": ["rationale"]}
+        }
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["pending", "approved"]},
+        "reviewers": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/contributor_id"}},
+        "date": {"$ref": "#/$defs/date"},
+        "attestations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["coauthor_review", "human_responsibility"],
+          "properties": {
+            "coauthor_review": {"const": true},
+            "human_responsibility": {"const": true}
+          }
+        },
+        "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "if": {"properties": {"status": {"const": "approved"}}},
+      "then": {"required": ["reviewers", "date", "attestations", "manifest_sha256"]},
+      "else": {"maxProperties": 1}
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "spec_version": "0.1.0",
+  "project": {
+    "title": "Untitled research project"
+  },
+  "scope": "Contributions retained in the submitted version of the paper",
+  "documentation_level": null,
+  "publication_state": "draft",
+  "contributors": [
+    {
+      "id": "human-team",
+      "type": "human",
+      "label": "Human authors"
+    }
+  ],
+  "reporting": {
+    "rounding_increment_pp": 5,
+    "activity_weights": "equal"
+  },
+  "activities": [
+    {
+      "id": "conceptualization",
+      "status": "not_assessed",
+      "rationale": "Not yet assessed.",
+      "units": []
+    },
+    {
+      "id": "methodology",
+      "status": "not_assessed",
+      "rationale": "Not yet assessed.",
+      "units": []
+    },
+    {
+      "id": "implementation",
+      "status": "not_assessed",
+      "rationale": "Not yet assessed.",
+      "units": []
+    },
+    {
+      "id": "experimentation",
+      "status": "not_assessed",
+      "rationale": "Not yet assessed.",
+      "units": []
+    },
+    {
+      "id": "analysis",
+      "status": "not_assessed",
+      "rationale": "Not yet assessed.",
+      "units": []
+    },
+    {
+      "id": "criticism",
+      "status": "not_assessed",
+      "rationale": "Not yet assessed.",
+      "units": []
+    },
+    {
+      "id": "writing",
+      "status": "not_assessed",
+      "rationale": "Not yet assessed.",
+      "units": []
+    },
+    {
+      "id": "visualization",
+      "status": "not_assessed",
+      "rationale": "Not yet assessed.",
+      "units": []
+    }
+  ],
+  "approval": {
+    "status": "pending"
+  },
+  "limitations": []
+}

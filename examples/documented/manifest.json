@@ -1,0 +1,565 @@
+{
+  "spec_version": "0.1.0",
+  "project": {
+    "title": "Synthetic example: adaptive scheduling study",
+    "id": "example-documented"
+  },
+  "scope": "Contributions retained in the submitted version of the paper",
+  "documentation_level": "AICAM-2",
+  "publication_state": "final",
+  "contributors": [
+    {
+      "id": "human-team",
+      "type": "human",
+      "label": "Human authors"
+    },
+    {
+      "id": "ana",
+      "type": "human",
+      "label": "Ana Müller"
+    },
+    {
+      "id": "raj",
+      "type": "human",
+      "label": "Raj Patel"
+    },
+    {
+      "id": "claude",
+      "type": "ai",
+      "label": "Claude",
+      "runtime": "Claude Code",
+      "provider": "Anthropic",
+      "model": null,
+      "notes": "Synthetic example: model version not recorded."
+    },
+    {
+      "id": "codex",
+      "type": "ai",
+      "label": "Codex",
+      "runtime": "Codex",
+      "provider": "OpenAI",
+      "model": null,
+      "notes": "Synthetic example: model version not recorded."
+    }
+  ],
+  "reporting": {
+    "rounding_increment_pp": 5,
+    "activity_weights": "equal"
+  },
+  "activities": [
+    {
+      "id": "conceptualization",
+      "status": "applicable",
+      "rationale": "Not yet assessed.",
+      "units": [
+        {
+          "id": "CU-H01",
+          "description": "Adaptive scheduling hypothesis",
+          "status": "accepted",
+          "roles": [
+            "originated"
+          ],
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "notes/2026-11-hypothesis.md",
+              "availability": "private"
+            }
+          ],
+          "weight": 5,
+          "allocation_bp": {
+            "ana": 6000,
+            "raj": 4000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Hypothesis formed by the authors"
+          }
+        },
+        {
+          "id": "CU-H02",
+          "description": "Burst-tolerance research question, refined from an AI suggestion",
+          "status": "accepted",
+          "roles": [
+            "extended"
+          ],
+          "evidence": [
+            {
+              "kind": "conversation",
+              "ref": "session-2026-11-20",
+              "availability": "private"
+            },
+            {
+              "kind": "file",
+              "ref": "notes/2026-11-questions.md",
+              "availability": "private"
+            }
+          ],
+          "weight": 2,
+          "allocation_bp": {
+            "ana": 5000,
+            "claude": 5000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Question proposed by Claude, reframed by Ana"
+          }
+        }
+      ],
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)"
+    },
+    {
+      "id": "methodology",
+      "status": "applicable",
+      "rationale": "Not yet assessed.",
+      "units": [
+        {
+          "id": "P-claude-20261203-method",
+          "description": "Proposed using a bounded exponential backoff in the adaptive scheduler model, adopted after discussion with the authors.",
+          "status": "accepted",
+          "roles": [
+            "originated"
+          ],
+          "proposed_by": "claude",
+          "origin_notes": "The authors defined the scheduling problem; the backoff formulation was suggested in this session.",
+          "evidence": [
+            {
+              "kind": "conversation",
+              "ref": "session-2026-12-03-a",
+              "availability": "private"
+            }
+          ],
+          "suggested_weight": 5,
+          "proposal_sha256": "8a27303f548a834883a702352258ba142d70e22ae2fd9f7a115d8e42ff00ae2a",
+          "weight": 2,
+          "allocation_bp": {
+            "raj": 4000,
+            "claude": 6000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Backoff formulation suggested by Claude, parameterised by Raj"
+          }
+        },
+        {
+          "id": "CU-H03",
+          "description": "Queueing model and evaluation design",
+          "status": "accepted",
+          "roles": [
+            "originated"
+          ],
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "notes/design.md",
+              "availability": "private"
+            }
+          ],
+          "weight": 5,
+          "allocation_bp": {
+            "raj": 10000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Model designed by Raj"
+          }
+        }
+      ],
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)"
+    },
+    {
+      "id": "implementation",
+      "status": "applicable",
+      "rationale": "Not yet assessed.",
+      "units": [
+        {
+          "id": "P-claude-20261204-helpers",
+          "description": "Wrote the data-loading and plotting helper functions used by the analysis notebooks.",
+          "status": "accepted",
+          "roles": [
+            "implemented"
+          ],
+          "proposed_by": "claude",
+          "origin_notes": "Requirements listed by the authors.",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "src/helpers.py",
+              "availability": "private"
+            }
+          ],
+          "suggested_weight": 2,
+          "proposal_sha256": "8e9fd3345bb3234fa9b8ebf3c0cf223e430f803a9ec45defc45edf26a5a16977",
+          "weight": 1,
+          "allocation_bp": {
+            "claude": 10000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Minor helper code, written by Claude"
+          }
+        },
+        {
+          "id": "P-codex-20261201-impl",
+          "description": "Implemented the simulation harness and scheduler module with unit tests.",
+          "status": "accepted",
+          "roles": [
+            "implemented"
+          ],
+          "proposed_by": "codex",
+          "origin_notes": "Design and interfaces specified by the human authors.",
+          "evidence": [
+            {
+              "kind": "commit",
+              "ref": "synthetic-commit-1a2b3c4",
+              "availability": "restricted"
+            }
+          ],
+          "suggested_weight": 5,
+          "notes": "Some test fixtures were adapted from an earlier human draft.",
+          "proposal_sha256": "622a5adb7f4bab9ea93c5174b8c1ed548b6c0ac807c76867b1eb2a0ad9abc955",
+          "weight": 5,
+          "allocation_bp": {
+            "raj": 2000,
+            "codex": 8000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Codex wrote the harness to the authors' design"
+          }
+        },
+        {
+          "id": "P-codex-20261206-gpu",
+          "description": "Prototype GPU port of the simulator (abandoned).",
+          "status": "excluded",
+          "roles": [
+            "implemented"
+          ],
+          "proposed_by": "codex",
+          "origin_notes": "Exploratory attempt requested by the authors.",
+          "evidence": [
+            {
+              "kind": "commit",
+              "ref": "synthetic-commit-9f8e7d6",
+              "availability": "private"
+            }
+          ],
+          "suggested_weight": 1,
+          "proposal_sha256": "117f70988b38842953070f51c8b35fbd89964b08751be31ac05fa5918711348d",
+          "exclusion_reason": "Abandoned prototype; not used in the paper and led to no retained insight",
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Abandoned prototype; not used in the paper and led to no retained insight"
+          }
+        }
+      ],
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)"
+    },
+    {
+      "id": "experimentation",
+      "status": "applicable",
+      "rationale": "Not yet assessed.",
+      "units": [
+        {
+          "id": "P-codex-20261202-runs",
+          "description": "Selected parameter grid points, launched and monitored 40 simulation runs, re-launching 3 failed runs.",
+          "status": "accepted",
+          "roles": [
+            "executed"
+          ],
+          "proposed_by": "codex",
+          "origin_notes": "Parameter ranges set by the authors.",
+          "evidence": [
+            {
+              "kind": "run",
+              "ref": "synthetic-runs-0001-0040",
+              "availability": "public"
+            }
+          ],
+          "suggested_weight": 40,
+          "proposal_sha256": "c94ed3f2e0fca2efd7ec2eb7f7e7d4181095e4821dd26afe933382b279b00819",
+          "weight": 40,
+          "allocation_bp": {
+            "codex": 10000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Codex selected, launched and monitored these 40 runs"
+          }
+        },
+        {
+          "id": "CU-H04",
+          "description": "Baseline runs executed manually",
+          "status": "accepted",
+          "roles": [
+            "executed"
+          ],
+          "evidence": [
+            {
+              "kind": "run",
+              "ref": "synthetic-runs-baseline-01-10",
+              "availability": "public"
+            }
+          ],
+          "weight": 10,
+          "allocation_bp": {
+            "ana": 10000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Baseline runs executed by Ana"
+          }
+        }
+      ],
+      "mode": "units",
+      "method": "measured",
+      "denominator": "Simulation runs in the final results (1 run = weight 1)"
+    },
+    {
+      "id": "analysis",
+      "status": "applicable",
+      "rationale": "Not yet assessed.",
+      "units": [
+        {
+          "id": "CU-H05",
+          "description": "Statistical comparison of schedulers",
+          "status": "accepted",
+          "roles": [
+            "originated"
+          ],
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "analysis/compare.ipynb",
+              "availability": "restricted"
+            }
+          ],
+          "weight": 1,
+          "allocation_bp": {
+            "ana": 10000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Analysis by Ana"
+          }
+        },
+        {
+          "id": "CU-H06",
+          "description": "Interpretation of tail-latency results",
+          "status": "accepted",
+          "roles": [
+            "extended"
+          ],
+          "evidence": [
+            {
+              "kind": "conversation",
+              "ref": "session-2026-12-08",
+              "availability": "private"
+            }
+          ],
+          "weight": 1,
+          "allocation_bp": {
+            "ana": 5000,
+            "claude": 5000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Interpretation developed jointly in discussion"
+          }
+        },
+        {
+          "id": "CU-H07",
+          "description": "Sensitivity argument recovered from an unlogged discussion",
+          "status": "accepted",
+          "evidence": [
+            {
+              "kind": "other",
+              "ref": "no record kept",
+              "availability": "unavailable"
+            }
+          ],
+          "weight": 1,
+          "allocation_bp": {
+            "unknown": 10000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Origin cannot be reconstructed; no record kept"
+          }
+        }
+      ],
+      "mode": "units",
+      "method": "equal",
+      "denominator": "Retained analytical results, equally weighted"
+    },
+    {
+      "id": "criticism",
+      "status": "applicable",
+      "rationale": "Not yet assessed.",
+      "units": [
+        {
+          "id": "P-claude-20261205-critique",
+          "description": "Identified that the original stability argument ignored burst arrivals and proposed a counterexample.",
+          "status": "accepted",
+          "roles": [
+            "reviewed",
+            "originated"
+          ],
+          "proposed_by": "claude",
+          "origin_notes": "The stability argument was drafted by the authors.",
+          "evidence": [
+            {
+              "kind": "conversation",
+              "ref": "session-2026-12-05-b",
+              "availability": "private"
+            }
+          ],
+          "suggested_weight": 2,
+          "proposal_sha256": "01828122e64e1405ea0c48164e37f20ec4bc8bb899033350119bddfc26c2c490",
+          "weight": 2,
+          "allocation_bp": {
+            "ana": 3000,
+            "claude": 7000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Counterexample found by Claude, checked by Ana"
+          }
+        },
+        {
+          "id": "CU-H08",
+          "description": "Authors' internal review of threats to validity",
+          "status": "accepted",
+          "roles": [
+            "reviewed"
+          ],
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "notes/review.md",
+              "availability": "private"
+            }
+          ],
+          "weight": 2,
+          "allocation_bp": {
+            "raj": 10000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Threats-to-validity review by Raj"
+          }
+        }
+      ],
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)"
+    },
+    {
+      "id": "writing",
+      "status": "applicable",
+      "rationale": "Not yet assessed.",
+      "units": [
+        {
+          "id": "P-claude-20261207-related",
+          "description": "Drafted the related-work synthesis paragraph, later revised by the authors.",
+          "status": "accepted",
+          "roles": [
+            "drafted"
+          ],
+          "proposed_by": "claude",
+          "origin_notes": "Literature selection by the authors.",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "paper/related.tex",
+              "availability": "private"
+            }
+          ],
+          "suggested_weight": 2,
+          "proposal_sha256": "3ee87f9fbc618c4a928d14ba5713276e964c8e71ce200e8e231ca08fdb1e02fd",
+          "weight": 2,
+          "allocation_bp": {
+            "ana": 4000,
+            "claude": 6000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Synthesis drafted by Claude, revised by Ana"
+          }
+        },
+        {
+          "id": "CU-H09",
+          "description": "Introduction, results and discussion sections",
+          "status": "accepted",
+          "roles": [
+            "drafted"
+          ],
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "paper/main.tex",
+              "availability": "private"
+            }
+          ],
+          "weight": 5,
+          "allocation_bp": {
+            "ana": 7000,
+            "raj": 3000
+          },
+          "review": {
+            "status": "approved",
+            "reviewer": "ana",
+            "rationale": "Drafted by the authors"
+          }
+        }
+      ],
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)"
+    },
+    {
+      "id": "visualization",
+      "status": "not_applicable",
+      "rationale": "The paper contains no figures; results are reported in tables.",
+      "units": []
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "reviewers": [
+      "ana",
+      "raj"
+    ],
+    "date": "2026-12-11",
+    "attestations": {
+      "coauthor_review": true,
+      "human_responsibility": true
+    },
+    "manifest_sha256": "cd611d7659e90c6a96a1fcd6525472f82f319872e2d23a16a6074cf00850ff51"
+  },
+  "limitations": [
+    "Synthetic, illustrative data; this is not a real research paper.",
+    "Importance weights are author judgments; model identifiers were not recorded."
+  ]
+}

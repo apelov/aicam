@@ -1,0 +1,27 @@
+{
+  "spec_version": "0.1.0",
+  "proposal_id": "P-codex-20261202-runs",
+  "activity": "experimentation",
+  "contributor": {
+    "id": "codex",
+    "type": "ai",
+    "label": "Codex",
+    "runtime": "Codex",
+    "provider": "OpenAI",
+    "model": null
+  },
+  "description": "Selected parameter grid points, launched and monitored 40 simulation runs, re-launching 3 failed runs.",
+  "roles": [
+    "executed"
+  ],
+  "origin_notes": "Parameter ranges set by the authors.",
+  "evidence": [
+    {
+      "kind": "run",
+      "ref": "synthetic-runs-0001-0040",
+      "availability": "public"
+    }
+  ],
+  "suggested_weight": 40,
+  "status": "pending"
+}

@@ -1,0 +1,27 @@
+{
+  "spec_version": "0.1.0",
+  "proposal_id": "P-claude-20261204-helpers",
+  "activity": "implementation",
+  "contributor": {
+    "id": "claude",
+    "type": "ai",
+    "label": "Claude",
+    "runtime": "Claude Code",
+    "provider": "Anthropic",
+    "model": null
+  },
+  "description": "Wrote the data-loading and plotting helper functions used by the analysis notebooks.",
+  "roles": [
+    "implemented"
+  ],
+  "origin_notes": "Requirements listed by the authors.",
+  "evidence": [
+    {
+      "kind": "file",
+      "ref": "src/helpers.py",
+      "availability": "private"
+    }
+  ],
+  "suggested_weight": 2,
+  "status": "pending"
+}

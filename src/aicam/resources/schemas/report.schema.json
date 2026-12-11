@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aicam.invalid/schemas/0.1.0/report.schema.json",
+  "title": "AICAM v0.1.0 publication-safe report",
+  "description": "Deterministic calculated summary of a manifest. Exact values are basis-point fractions as strings; display values are integer percentage points. Separate from the manifest schema by design.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["report_type", "spec_version", "implementation", "publication_mode", "status_label", "project", "scope", "documentation_level", "documentation_level_label", "publication_state", "manifest_sha256", "approval", "reporting", "coverage", "ai_contributors", "activities", "ai_mix", "ai_lead", "limitations", "statement_reference", "warnings", "notice"],
+  "properties": {
+    "report_type": {"const": "aicam-report"},
+    "spec_version": {"const": "0.1.0"},
+    "implementation": {"type": "object", "required": ["name", "version"], "properties": {"name": {"const": "aicam"}, "version": {"type": "string"}}, "additionalProperties": false},
+    "publication_mode": {"const": "public"},
+    "status_label": {"enum": ["FINAL", "DRAFT"]},
+    "project": {"type": "object"},
+    "scope": {"type": "string"},
+    "documentation_level": {"enum": [null, "AICAM-1", "AICAM-2"]},
+    "documentation_level_label": {"type": ["string", "null"]},
+    "publication_state": {"enum": ["draft", "final"]},
+    "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "approval": {
+      "type": "object",
+      "required": ["status", "note"],
+      "properties": {
+        "status": {"enum": ["approved", "stale", "pending"]},
+        "reviewer_count": {"type": "integer", "minimum": 1},
+        "date": {"type": "string"},
+        "attestations": {"type": "object"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "reporting": {
+      "type": "object",
+      "required": ["rounding_increment_pp", "activity_weights"],
+      "properties": {
+        "rounding_increment_pp": {"enum": [5, 1]},
+        "activity_weights": {
+          "type": "object",
+          "required": ["scheme", "weights"],
+          "properties": {"scheme": {"const": "equal"}, "weights": {"type": "object", "additionalProperties": {"const": 1}}},
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["applicable", "not_applicable", "not_assessed", "assessed", "complete", "note"],
+      "properties": {
+        "applicable": {"type": "integer"}, "not_applicable": {"type": "integer"}, "not_assessed": {"type": "integer"},
+        "assessed": {"type": "integer"}, "complete": {"type": "boolean"}, "note": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "ai_contributors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "runtime", "provider", "model"],
+        "properties": {
+          "id": {"type": "string"}, "label": {"type": "string"},
+          "runtime": {"type": ["string", "null"]}, "provider": {"type": ["string", "null"]}, "model": {"type": ["string", "null"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "activities": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"$ref": "#/$defs/activity"}},
+    "ai_mix": {
+      "type": "object",
+      "required": ["state", "denominator_exact", "entries", "caveats"],
+      "properties": {
+        "state": {"enum": ["ok", "no_ai_credit", "no_assessed_activities"]},
+        "denominator_exact": {"$ref": "#/$defs/exact"},
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["contributor", "label", "exact", "display"],
+            "properties": {"contributor": {"type": "string"}, "label": {"type": "string"}, "exact": {"$ref": "#/$defs/exact"}, "display": {"$ref": "#/$defs/display"}},
+            "additionalProperties": false
+          }
+        },
+        "caveats": {"type": "array", "items": {"type": "string"}},
+        "message": {"enum": ["No attributed AI contribution", "No assessed activities"]}
+      },
+      "additionalProperties": false
+    },
+    "ai_lead": {"type": ["object", "null"]},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "statement_reference": {"type": ["string", "null"]},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "notice": {"type": "string"}
+  },
+  "$defs": {
+    "exact": {"type": "string", "pattern": "^[0-9]+(/[0-9]+)?$"},
+    "display": {
+      "type": "object",
+      "required": ["pp", "positive_rounded_to_zero"],
+      "properties": {"pp": {"type": "integer", "minimum": 0, "maximum": 100}, "positive_rounded_to_zero": {"type": "boolean"}},
+      "additionalProperties": false
+    },
+    "activity": {
+      "type": "object",
+      "required": ["id", "label", "status", "mode", "method", "denominator", "rationale", "units", "evidence", "exact", "display"],
+      "properties": {
+        "id": {"enum": ["conceptualization", "methodology", "implementation", "experimentation", "analysis", "criticism", "writing", "visualization"]},
+        "label": {"type": "string"},
+        "status": {"enum": ["applicable", "not_applicable", "not_assessed"]},
+        "mode": {"enum": [null, "estimate", "units"]},
+        "method": {"enum": [null, "judgment", "measured", "equal", "importance"]},
+        "denominator": {"type": ["string", "null"]},
+        "rationale": {"type": ["string", "null"]},
+        "units": {
+          "type": "object",
+          "required": ["accepted", "pending", "excluded", "accepted_without_available_evidence"],
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
+        "evidence": {
+          "type": "object",
+          "required": ["counts", "public_references"],
+          "properties": {
+            "counts": {"type": "object", "required": ["public", "restricted", "private", "unavailable"], "additionalProperties": {"type": "integer"}},
+            "public_references": {"type": "array", "items": {"type": "object", "required": ["unit", "kind", "ref"], "additionalProperties": false, "properties": {"unit": {"type": "string"}, "kind": {"type": "string"}, "ref": {"type": "string"}}}}
+          },
+          "additionalProperties": false
+        },
+        "exact": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["ai", "human", "unknown", "by_ai_contributor"],
+              "properties": {"ai": {"$ref": "#/$defs/exact"}, "human": {"$ref": "#/$defs/exact"}, "unknown": {"$ref": "#/$defs/exact"}, "by_ai_contributor": {"type": "object", "additionalProperties": {"$ref": "#/$defs/exact"}}},
+              "additionalProperties": false
+            }
+          ]
+        },
+        "display": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["ai", "human", "unknown", "by_ai_contributor"],
+              "properties": {"ai": {"$ref": "#/$defs/display"}, "human": {"$ref": "#/$defs/display"}, "unknown": {"$ref": "#/$defs/display"}, "by_ai_contributor": {"type": "object", "additionalProperties": {"$ref": "#/$defs/display"}}},
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

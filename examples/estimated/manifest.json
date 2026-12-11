@@ -1,0 +1,203 @@
+{
+  "spec_version": "0.1.0",
+  "project": {
+    "title": "Synthetic example paper (Appendix A fixture)",
+    "id": "example-estimated"
+  },
+  "scope": "Contributions retained in the submitted version of a synthetic example paper",
+  "documentation_level": "AICAM-1",
+  "publication_state": "final",
+  "contributors": [
+    {
+      "id": "human-team",
+      "type": "human",
+      "label": "Human authors"
+    },
+    {
+      "id": "codex",
+      "type": "ai",
+      "label": "Codex",
+      "runtime": "Codex",
+      "provider": "OpenAI",
+      "model": null,
+      "notes": "Synthetic fixture: model version not recorded."
+    },
+    {
+      "id": "claude",
+      "type": "ai",
+      "label": "Claude",
+      "runtime": "Claude Code",
+      "provider": "Anthropic",
+      "model": null,
+      "notes": "Synthetic fixture: model version not recorded."
+    },
+    {
+      "id": "mistral",
+      "type": "ai",
+      "label": "Mistral",
+      "runtime": null,
+      "provider": "Mistral AI",
+      "model": null,
+      "notes": "Synthetic fixture: model version not recorded."
+    },
+    {
+      "id": "deepseek",
+      "type": "ai",
+      "label": "DeepSeek",
+      "runtime": null,
+      "provider": "DeepSeek",
+      "model": null,
+      "notes": "Synthetic fixture: model version not recorded."
+    }
+  ],
+  "reporting": {
+    "rounding_increment_pp": 5,
+    "activity_weights": "equal"
+  },
+  "activities": [
+    {
+      "id": "conceptualization",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained scientific ideas and hypotheses, judged by importance",
+      "allocation_bp": {
+        "human-team": 8000,
+        "codex": 0,
+        "claude": 1000,
+        "mistral": 500,
+        "deepseek": 500
+      },
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": []
+    },
+    {
+      "id": "methodology",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained methodological components, judged by importance",
+      "allocation_bp": {
+        "human-team": 6500,
+        "codex": 500,
+        "claude": 1500,
+        "mistral": 500,
+        "deepseek": 1000
+      },
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": []
+    },
+    {
+      "id": "implementation",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained functional components of the research code",
+      "allocation_bp": {
+        "human-team": 2000,
+        "codex": 5000,
+        "claude": 2000,
+        "mistral": 500,
+        "deepseek": 500
+      },
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": []
+    },
+    {
+      "id": "experimentation",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Experimental runs selected, launched, monitored or adapted",
+      "allocation_bp": {
+        "human-team": 1000,
+        "codex": 7000,
+        "claude": 1000,
+        "mistral": 500,
+        "deepseek": 500
+      },
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": []
+    },
+    {
+      "id": "analysis",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained analytical results and interpretive steps",
+      "allocation_bp": {
+        "human-team": 6000,
+        "codex": 500,
+        "claude": 2000,
+        "mistral": 500,
+        "deepseek": 1000
+      },
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": []
+    },
+    {
+      "id": "criticism",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Consequential critical contributions that changed the work",
+      "allocation_bp": {
+        "human-team": 4000,
+        "codex": 500,
+        "claude": 2500,
+        "mistral": 1500,
+        "deepseek": 1500
+      },
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": []
+    },
+    {
+      "id": "writing",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Substantive retained text, judged by contribution to the argument",
+      "allocation_bp": {
+        "human-team": 4500,
+        "codex": 0,
+        "claude": 2000,
+        "mistral": 2500,
+        "deepseek": 1000
+      },
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": []
+    },
+    {
+      "id": "visualization",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained figures and diagrams",
+      "allocation_bp": {
+        "human-team": 2500,
+        "codex": 4500,
+        "claude": 1500,
+        "mistral": 1000,
+        "deepseek": 500
+      },
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": []
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "reviewers": [
+      "human-team"
+    ],
+    "date": "2026-12-11",
+    "attestations": {
+      "coauthor_review": true,
+      "human_responsibility": true
+    },
+    "manifest_sha256": "1590de43030e7d0e11d22f75aa8ba39ded4f6e5086d635da2361fad996dc7a4c"
+  },
+  "limitations": [
+    "Synthetic, illustrative data; this is not a real research paper.",
+    "Retrospective author estimates; model identifiers were not recorded."
+  ]
+}

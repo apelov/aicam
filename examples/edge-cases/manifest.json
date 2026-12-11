@@ -1,0 +1,163 @@
+{
+  "spec_version": "0.1.0",
+  "project": {
+    "title": "Untitled research project"
+  },
+  "scope": "Contributions retained in the submitted version of the paper",
+  "documentation_level": null,
+  "publication_state": "draft",
+  "contributors": [
+    {
+      "id": "human-team",
+      "type": "human",
+      "label": "Human authors"
+    },
+    {
+      "id": "agent-0",
+      "type": "ai",
+      "label": "A very long agent label that keeps going A very long agent label that keeps going A very long agent label that keeps going Ev\\il {Lab} $x$ & #1 50% a_b ^c ~d \\input{/etc/passwd} \\end{document}",
+      "runtime": "Runtime 0",
+      "provider": null,
+      "model": null,
+      "notes": "Unknown model."
+    },
+    {
+      "id": "agent-1",
+      "type": "ai",
+      "label": "Agent 1",
+      "runtime": "Runtime 1",
+      "provider": null,
+      "model": null,
+      "notes": "Unknown model."
+    },
+    {
+      "id": "agent-2",
+      "type": "ai",
+      "label": "Agent 2",
+      "runtime": "Runtime 2",
+      "provider": null,
+      "model": null,
+      "notes": "Unknown model."
+    },
+    {
+      "id": "agent-3",
+      "type": "ai",
+      "label": "Agent 3",
+      "runtime": "Runtime 3",
+      "provider": null,
+      "model": null,
+      "notes": "Unknown model."
+    },
+    {
+      "id": "agent-4",
+      "type": "ai",
+      "label": "Agent 4",
+      "runtime": "Runtime 4",
+      "provider": null,
+      "model": null,
+      "notes": "Unknown model."
+    },
+    {
+      "id": "agent-5",
+      "type": "ai",
+      "label": "Agent 5",
+      "runtime": "Runtime 5",
+      "provider": null,
+      "model": null,
+      "notes": "Unknown model."
+    },
+    {
+      "id": "muller",
+      "type": "ai",
+      "label": "Müller-Ångström Agent",
+      "runtime": "Café",
+      "provider": null,
+      "model": null,
+      "notes": "Unknown model."
+    }
+  ],
+  "reporting": {
+    "rounding_increment_pp": 5,
+    "activity_weights": "equal"
+  },
+  "activities": [
+    {
+      "id": "conceptualization",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained contributions",
+      "allocation_bp": {
+        "human-team": 9800,
+        "agent-0": 100,
+        "unknown": 100
+      },
+      "units": []
+    },
+    {
+      "id": "methodology",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained contributions",
+      "allocation_bp": {
+        "unknown": 10000
+      },
+      "units": []
+    },
+    {
+      "id": "implementation",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained contributions",
+      "allocation_bp": {
+        "agent-0": 2000,
+        "agent-1": 2000,
+        "agent-2": 2000,
+        "agent-3": 2000,
+        "agent-4": 1000,
+        "agent-5": 500,
+        "muller": 500
+      },
+      "units": []
+    },
+    {
+      "id": "experimentation",
+      "status": "not_applicable",
+      "rationale": "Not part of this study.",
+      "units": []
+    },
+    {
+      "id": "analysis",
+      "status": "not_applicable",
+      "rationale": "Not part of this study.",
+      "units": []
+    },
+    {
+      "id": "criticism",
+      "status": "not_applicable",
+      "rationale": "Not part of this study.",
+      "units": []
+    },
+    {
+      "id": "writing",
+      "status": "not_assessed",
+      "rationale": "Not assessed in this pilot.",
+      "units": []
+    },
+    {
+      "id": "visualization",
+      "status": "not_applicable",
+      "rationale": "Not part of this study.",
+      "units": []
+    }
+  ],
+  "approval": {
+    "status": "pending"
+  },
+  "limitations": [
+    "Edge-case fixture Ev\\il {Lab} $x$ & #1 50% a_b ^c ~d \\input{/etc/passwd} \\end{document}"
+  ],
+  "coverage_note": "Writing was not assessed."
+}

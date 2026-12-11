@@ -1,0 +1,664 @@
+{
+  "report_type": "aicam-report",
+  "spec_version": "0.1.0",
+  "implementation": {
+    "name": "aicam",
+    "version": "0.1.0"
+  },
+  "publication_mode": "public",
+  "status_label": "FINAL",
+  "project": {
+    "title": "Synthetic example paper (Appendix A fixture)",
+    "id": "example-estimated"
+  },
+  "scope": "Contributions retained in the submitted version of a synthetic example paper",
+  "documentation_level": "AICAM-1",
+  "documentation_level_label": "estimated",
+  "publication_state": "final",
+  "manifest_sha256": "1590de43030e7d0e11d22f75aa8ba39ded4f6e5086d635da2361fad996dc7a4c",
+  "approval": {
+    "status": "approved",
+    "reviewer_count": 1,
+    "date": "2026-12-11",
+    "attestations": {
+      "coauthor_review": true,
+      "human_responsibility": true
+    },
+    "note": "Human attestation recorded in the manifest; not a cryptographic signature and not verified by software."
+  },
+  "reporting": {
+    "rounding_increment_pp": 5,
+    "activity_weights": {
+      "scheme": "equal",
+      "weights": {
+        "conceptualization": 1,
+        "methodology": 1,
+        "implementation": 1,
+        "experimentation": 1,
+        "analysis": 1,
+        "criticism": 1,
+        "writing": 1,
+        "visualization": 1
+      }
+    }
+  },
+  "coverage": {
+    "applicable": 8,
+    "not_applicable": 0,
+    "not_assessed": 0,
+    "assessed": 8,
+    "complete": true,
+    "note": null
+  },
+  "ai_contributors": [
+    {
+      "id": "codex",
+      "label": "Codex",
+      "runtime": "Codex",
+      "provider": "OpenAI",
+      "model": null
+    },
+    {
+      "id": "claude",
+      "label": "Claude",
+      "runtime": "Claude Code",
+      "provider": "Anthropic",
+      "model": null
+    },
+    {
+      "id": "mistral",
+      "label": "Mistral",
+      "runtime": null,
+      "provider": "Mistral AI",
+      "model": null
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek",
+      "runtime": null,
+      "provider": "DeepSeek",
+      "model": null
+    }
+  ],
+  "activities": [
+    {
+      "id": "conceptualization",
+      "label": "Conceptualization",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained scientific ideas and hypotheses, judged by importance",
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": {
+        "accepted": 0,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "2000",
+        "human": "8000",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "claude": "1000",
+          "deepseek": "500",
+          "mistral": "500"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 20,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 80,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "claude": {
+            "pp": 10,
+            "positive_rounded_to_zero": false
+          },
+          "deepseek": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          },
+          "mistral": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "methodology",
+      "label": "Methodology",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained methodological components, judged by importance",
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": {
+        "accepted": 0,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "3500",
+        "human": "6500",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "claude": "1500",
+          "deepseek": "1000",
+          "codex": "500",
+          "mistral": "500"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 35,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 65,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "claude": {
+            "pp": 15,
+            "positive_rounded_to_zero": false
+          },
+          "deepseek": {
+            "pp": 10,
+            "positive_rounded_to_zero": false
+          },
+          "codex": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          },
+          "mistral": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained functional components of the research code",
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": {
+        "accepted": 0,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "8000",
+        "human": "2000",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "codex": "5000",
+          "claude": "2000",
+          "deepseek": "500",
+          "mistral": "500"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 80,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 20,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "codex": {
+            "pp": 50,
+            "positive_rounded_to_zero": false
+          },
+          "claude": {
+            "pp": 20,
+            "positive_rounded_to_zero": false
+          },
+          "deepseek": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          },
+          "mistral": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "experimentation",
+      "label": "Experimentation",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Experimental runs selected, launched, monitored or adapted",
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": {
+        "accepted": 0,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "9000",
+        "human": "1000",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "codex": "7000",
+          "claude": "1000",
+          "deepseek": "500",
+          "mistral": "500"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 90,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 10,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "codex": {
+            "pp": 70,
+            "positive_rounded_to_zero": false
+          },
+          "claude": {
+            "pp": 10,
+            "positive_rounded_to_zero": false
+          },
+          "deepseek": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          },
+          "mistral": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "analysis",
+      "label": "Analysis & interpretation",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained analytical results and interpretive steps",
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": {
+        "accepted": 0,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "4000",
+        "human": "6000",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "claude": "2000",
+          "deepseek": "1000",
+          "codex": "500",
+          "mistral": "500"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 40,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 60,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "claude": {
+            "pp": 20,
+            "positive_rounded_to_zero": false
+          },
+          "deepseek": {
+            "pp": 10,
+            "positive_rounded_to_zero": false
+          },
+          "codex": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          },
+          "mistral": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "criticism",
+      "label": "Scientific criticism",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Consequential critical contributions that changed the work",
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": {
+        "accepted": 0,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "6000",
+        "human": "4000",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "claude": "2500",
+          "deepseek": "1500",
+          "mistral": "1500",
+          "codex": "500"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 60,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 40,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "claude": {
+            "pp": 25,
+            "positive_rounded_to_zero": false
+          },
+          "deepseek": {
+            "pp": 15,
+            "positive_rounded_to_zero": false
+          },
+          "mistral": {
+            "pp": 15,
+            "positive_rounded_to_zero": false
+          },
+          "codex": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "writing",
+      "label": "Manuscript writing",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Substantive retained text, judged by contribution to the argument",
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": {
+        "accepted": 0,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "5500",
+        "human": "4500",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "mistral": "2500",
+          "claude": "2000",
+          "deepseek": "1000"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 55,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 45,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "mistral": {
+            "pp": 25,
+            "positive_rounded_to_zero": false
+          },
+          "claude": {
+            "pp": 20,
+            "positive_rounded_to_zero": false
+          },
+          "deepseek": {
+            "pp": 10,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "visualization",
+      "label": "Visualization",
+      "status": "applicable",
+      "mode": "estimate",
+      "method": "judgment",
+      "denominator": "Retained figures and diagrams",
+      "rationale": "Synthetic retrospective author estimate (illustrative only).",
+      "units": {
+        "accepted": 0,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "7500",
+        "human": "2500",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "codex": "4500",
+          "claude": "1500",
+          "mistral": "1000",
+          "deepseek": "500"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 75,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 25,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "codex": {
+            "pp": 45,
+            "positive_rounded_to_zero": false
+          },
+          "claude": {
+            "pp": 15,
+            "positive_rounded_to_zero": false
+          },
+          "mistral": {
+            "pp": 10,
+            "positive_rounded_to_zero": false
+          },
+          "deepseek": {
+            "pp": 5,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    }
+  ],
+  "ai_mix": {
+    "state": "ok",
+    "denominator_exact": "45500",
+    "entries": [
+      {
+        "contributor": "codex",
+        "label": "Codex",
+        "exact": "360000/91",
+        "display": {
+          "pp": 40,
+          "positive_rounded_to_zero": false
+        }
+      },
+      {
+        "contributor": "claude",
+        "label": "Claude",
+        "exact": "270000/91",
+        "display": {
+          "pp": 30,
+          "positive_rounded_to_zero": false
+        }
+      },
+      {
+        "contributor": "mistral",
+        "label": "Mistral",
+        "exact": "150000/91",
+        "display": {
+          "pp": 15,
+          "positive_rounded_to_zero": false
+        }
+      },
+      {
+        "contributor": "deepseek",
+        "label": "DeepSeek",
+        "exact": "10000/7",
+        "display": {
+          "pp": 15,
+          "positive_rounded_to_zero": false
+        }
+      }
+    ],
+    "caveats": [
+      "Share of attributed AI credit only, not of the paper; computed from unrounded values."
+    ]
+  },
+  "ai_lead": null,
+  "limitations": [
+    "Synthetic, illustrative data; this is not a real research paper.",
+    "Retrospective author estimates; model identifiers were not recorded."
+  ],
+  "statement_reference": null,
+  "warnings": [],
+  "notice": "Publication-safe summary; not the full audit record. Private and restricted evidence details are omitted."
+}

@@ -1,0 +1,512 @@
+{
+  "report_type": "aicam-report",
+  "spec_version": "0.1.0",
+  "implementation": {
+    "name": "aicam",
+    "version": "0.1.0"
+  },
+  "publication_mode": "public",
+  "status_label": "FINAL",
+  "project": {
+    "title": "Synthetic example: adaptive scheduling study",
+    "id": "example-documented"
+  },
+  "scope": "Contributions retained in the submitted version of the paper",
+  "documentation_level": "AICAM-2",
+  "documentation_level_label": "documented",
+  "publication_state": "final",
+  "manifest_sha256": "cd611d7659e90c6a96a1fcd6525472f82f319872e2d23a16a6074cf00850ff51",
+  "approval": {
+    "status": "approved",
+    "reviewer_count": 2,
+    "date": "2026-12-11",
+    "attestations": {
+      "coauthor_review": true,
+      "human_responsibility": true
+    },
+    "note": "Human attestation recorded in the manifest; not a cryptographic signature and not verified by software."
+  },
+  "reporting": {
+    "rounding_increment_pp": 5,
+    "activity_weights": {
+      "scheme": "equal",
+      "weights": {
+        "conceptualization": 1,
+        "methodology": 1,
+        "implementation": 1,
+        "experimentation": 1,
+        "analysis": 1,
+        "criticism": 1,
+        "writing": 1
+      }
+    }
+  },
+  "coverage": {
+    "applicable": 7,
+    "not_applicable": 1,
+    "not_assessed": 0,
+    "assessed": 7,
+    "complete": true,
+    "note": null
+  },
+  "ai_contributors": [
+    {
+      "id": "claude",
+      "label": "Claude",
+      "runtime": "Claude Code",
+      "provider": "Anthropic",
+      "model": null
+    },
+    {
+      "id": "codex",
+      "label": "Codex",
+      "runtime": "Codex",
+      "provider": "OpenAI",
+      "model": null
+    }
+  ],
+  "activities": [
+    {
+      "id": "conceptualization",
+      "label": "Conceptualization",
+      "status": "applicable",
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)",
+      "rationale": "Not yet assessed.",
+      "units": {
+        "accepted": 2,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 3,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "10000/7",
+        "human": "60000/7",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "claude": "10000/7"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 15,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 85,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "claude": {
+            "pp": 15,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "methodology",
+      "label": "Methodology",
+      "status": "applicable",
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)",
+      "rationale": "Not yet assessed.",
+      "units": {
+        "accepted": 2,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 2,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "12000/7",
+        "human": "58000/7",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "claude": "12000/7"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 15,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 85,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "claude": {
+            "pp": 15,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation",
+      "status": "applicable",
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)",
+      "rationale": "Not yet assessed.",
+      "units": {
+        "accepted": 2,
+        "pending": 0,
+        "excluded": 1,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 1,
+          "private": 1,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "25000/3",
+        "human": "5000/3",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "codex": "20000/3",
+          "claude": "5000/3"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 85,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 15,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "codex": {
+            "pp": 70,
+            "positive_rounded_to_zero": false
+          },
+          "claude": {
+            "pp": 15,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "experimentation",
+      "label": "Experimentation",
+      "status": "applicable",
+      "mode": "units",
+      "method": "measured",
+      "denominator": "Simulation runs in the final results (1 run = weight 1)",
+      "rationale": "Not yet assessed.",
+      "units": {
+        "accepted": 2,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 2,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": [
+          {
+            "unit": "P-codex-20261202-runs",
+            "kind": "run",
+            "ref": "synthetic-runs-0001-0040"
+          },
+          {
+            "unit": "CU-H04",
+            "kind": "run",
+            "ref": "synthetic-runs-baseline-01-10"
+          }
+        ]
+      },
+      "exact": {
+        "ai": "8000",
+        "human": "2000",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "codex": "8000"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 80,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 20,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "codex": {
+            "pp": 80,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "analysis",
+      "label": "Analysis & interpretation",
+      "status": "applicable",
+      "mode": "units",
+      "method": "equal",
+      "denominator": "Retained analytical results, equally weighted",
+      "rationale": "Not yet assessed.",
+      "units": {
+        "accepted": 3,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 1
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 1,
+          "private": 1,
+          "unavailable": 1
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "5000/3",
+        "human": "5000",
+        "unknown": "10000/3",
+        "by_ai_contributor": {
+          "claude": "5000/3"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 15,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 50,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 35,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "claude": {
+            "pp": 15,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "criticism",
+      "label": "Scientific criticism",
+      "status": "applicable",
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)",
+      "rationale": "Not yet assessed.",
+      "units": {
+        "accepted": 2,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 2,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "3500",
+        "human": "6500",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "claude": "3500"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 35,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 65,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "claude": {
+            "pp": 35,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "writing",
+      "label": "Manuscript writing",
+      "status": "applicable",
+      "mode": "units",
+      "method": "importance",
+      "denominator": "Retained contributions weighted 1 (minor), 2 (substantial) or 5 (fundamental)",
+      "rationale": "Not yet assessed.",
+      "units": {
+        "accepted": 2,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 2,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": {
+        "ai": "12000/7",
+        "human": "58000/7",
+        "unknown": "0",
+        "by_ai_contributor": {
+          "claude": "12000/7"
+        }
+      },
+      "display": {
+        "ai": {
+          "pp": 15,
+          "positive_rounded_to_zero": false
+        },
+        "human": {
+          "pp": 85,
+          "positive_rounded_to_zero": false
+        },
+        "unknown": {
+          "pp": 0,
+          "positive_rounded_to_zero": false
+        },
+        "by_ai_contributor": {
+          "claude": {
+            "pp": 15,
+            "positive_rounded_to_zero": false
+          }
+        }
+      }
+    },
+    {
+      "id": "visualization",
+      "label": "Visualization",
+      "status": "not_applicable",
+      "mode": null,
+      "method": null,
+      "denominator": null,
+      "rationale": "The paper contains no figures; results are reported in tables.",
+      "units": {
+        "accepted": 0,
+        "pending": 0,
+        "excluded": 0,
+        "accepted_without_available_evidence": 0
+      },
+      "evidence": {
+        "counts": {
+          "public": 0,
+          "restricted": 0,
+          "private": 0,
+          "unavailable": 0
+        },
+        "public_references": []
+      },
+      "exact": null,
+      "display": null
+    }
+  ],
+  "ai_mix": {
+    "state": "ok",
+    "denominator_exact": "184500/7",
+    "entries": [
+      {
+        "contributor": "codex",
+        "label": "Codex",
+        "exact": "6160000/1107",
+        "display": {
+          "pp": 55,
+          "positive_rounded_to_zero": false
+        }
+      },
+      {
+        "contributor": "claude",
+        "label": "Claude",
+        "exact": "4910000/1107",
+        "display": {
+          "pp": 45,
+          "positive_rounded_to_zero": false
+        }
+      }
+    ],
+    "caveats": [
+      "Share of attributed AI credit only, not of the paper; computed from unrounded values.",
+      "Excludes credit of unknown provenance."
+    ]
+  },
+  "ai_lead": null,
+  "limitations": [
+    "Synthetic, illustrative data; this is not a real research paper.",
+    "Importance weights are author judgments; model identifiers were not recorded."
+  ],
+  "statement_reference": null,
+  "warnings": [],
+  "notice": "Publication-safe summary; not the full audit record. Private and restricted evidence details are omitted."
+}

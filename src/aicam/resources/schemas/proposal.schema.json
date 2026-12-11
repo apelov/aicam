@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aicam.invalid/schemas/0.1.0/proposal.schema.json",
+  "title": "AICAM v0.1.0 agent contribution proposal",
+  "description": "A pending contribution proposal written by an agent or a person. It cannot carry an allocation, weight, review or approval: those are human decisions recorded in the manifest. Unknown values are null, never guesses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec_version", "proposal_id", "activity", "contributor", "description", "roles", "origin_notes", "evidence", "status"],
+  "properties": {
+    "spec_version": {"const": "0.1.0"},
+    "proposal_id": {"$ref": "#/$defs/id"},
+    "activity": {"enum": ["conceptualization", "methodology", "implementation", "experimentation", "analysis", "criticism", "writing", "visualization"]},
+    "contributor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "label", "runtime", "provider", "model"],
+      "properties": {
+        "id": {"allOf": [{"$ref": "#/$defs/id"}, {"not": {"const": "unknown"}}]},
+        "type": {"enum": ["ai", "human"]},
+        "label": {"$ref": "#/$defs/text"},
+        "runtime": {"$ref": "#/$defs/nullable_text"},
+        "provider": {"$ref": "#/$defs/nullable_text"},
+        "model": {"$ref": "#/$defs/nullable_text"}
+      }
+    },
+    "description": {"$ref": "#/$defs/text"},
+    "roles": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["originated", "extended", "implemented", "executed", "reviewed", "drafted"]}},
+    "origin_notes": {"$ref": "#/$defs/text"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "ref", "availability"],
+        "properties": {
+          "kind": {"enum": ["file", "commit", "artifact", "conversation", "doi", "url", "run", "private_ref", "other"]},
+          "ref": {"$ref": "#/$defs/text"},
+          "availability": {"enum": ["public", "restricted", "private", "unavailable"]},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "selector": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "suggested_weight": {"type": "integer", "minimum": 1, "maximum": 1000000000},
+    "uncertainty": {"$ref": "#/$defs/text"},
+    "timestamp": {"$ref": "#/$defs/text"},
+    "output_ref": {"$ref": "#/$defs/text"},
+    "status": {"const": "pending"}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "nullable_text": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/text"}]},
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"}
+  }
+}

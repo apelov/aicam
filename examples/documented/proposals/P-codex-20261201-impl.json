@@ -1,0 +1,28 @@
+{
+  "spec_version": "0.1.0",
+  "proposal_id": "P-codex-20261201-impl",
+  "activity": "implementation",
+  "contributor": {
+    "id": "codex",
+    "type": "ai",
+    "label": "Codex",
+    "runtime": "Codex",
+    "provider": "OpenAI",
+    "model": null
+  },
+  "description": "Implemented the simulation harness and scheduler module with unit tests.",
+  "roles": [
+    "implemented"
+  ],
+  "origin_notes": "Design and interfaces specified by the human authors.",
+  "evidence": [
+    {
+      "kind": "commit",
+      "ref": "synthetic-commit-1a2b3c4",
+      "availability": "restricted"
+    }
+  ],
+  "suggested_weight": 5,
+  "status": "pending",
+  "uncertainty": "Some test fixtures were adapted from an earlier human draft."
+}

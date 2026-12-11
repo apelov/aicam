@@ -1,0 +1,27 @@
+{
+  "spec_version": "0.1.0",
+  "proposal_id": "P-claude-20261203-method",
+  "activity": "methodology",
+  "contributor": {
+    "id": "claude",
+    "type": "ai",
+    "label": "Claude",
+    "runtime": "Claude Code",
+    "provider": "Anthropic",
+    "model": null
+  },
+  "description": "Proposed using a bounded exponential backoff in the adaptive scheduler model, adopted after discussion with the authors.",
+  "roles": [
+    "originated"
+  ],
+  "origin_notes": "The authors defined the scheduling problem; the backoff formulation was suggested in this session.",
+  "evidence": [
+    {
+      "kind": "conversation",
+      "ref": "session-2026-12-03-a",
+      "availability": "private"
+    }
+  ],
+  "suggested_weight": 5,
+  "status": "pending"
+}

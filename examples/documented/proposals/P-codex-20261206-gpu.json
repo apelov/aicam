@@ -1,0 +1,27 @@
+{
+  "spec_version": "0.1.0",
+  "proposal_id": "P-codex-20261206-gpu",
+  "activity": "implementation",
+  "contributor": {
+    "id": "codex",
+    "type": "ai",
+    "label": "Codex",
+    "runtime": "Codex",
+    "provider": "OpenAI",
+    "model": null
+  },
+  "description": "Prototype GPU port of the simulator (abandoned).",
+  "roles": [
+    "implemented"
+  ],
+  "origin_notes": "Exploratory attempt requested by the authors.",
+  "evidence": [
+    {
+      "kind": "commit",
+      "ref": "synthetic-commit-9f8e7d6",
+      "availability": "private"
+    }
+  ],
+  "suggested_weight": 1,
+  "status": "pending"
+}
